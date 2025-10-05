@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Galaxy Classification</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            background-color: #f4f4f9;
+        }
+        h2 { 
+            text-align: center; 
+            color: #333; 
+        }
+        form { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            background: #fff; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        input { 
+            padding: 10px; 
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button { 
+            grid-column: 1 / -1; /* Span across all columns */
+            padding: 12px 20px; 
+            background-color: #007BFF; 
+            color: white; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-size: 16px;
+        }
+        button:hover { 
+            background-color: #0056b3; 
+        }
+    </style>
+</head>
+<body>
+    <h2>Enter Galaxy Data for Classification</h2>
+    <form action="{{ url_for('predict') }}" method="post">
+        <div class="form-grid">
+            <input type="text" name="ra" placeholder="ra" required="required" />
+            <input type="text" name="dec" placeholder="dec" required="required" />
+            <input type="text" name="u" placeholder="u" required="required" />
+            <input type="text" name="g" placeholder="g" required="required" />
+            <input type="text" name="r" placeholder="r" required="required" />
+            <input type="text" name="i" placeholder="i" required="required" />
+            <input type="text" name="z" placeholder="z" required="required" />
+            <input type="text" name="modelFlux_u" placeholder="modelFlux_u" required="required" />
+            <input type="text" name="modelFlux_g" placeholder="modelFlux_g" required="required" />
+            <input type="text" name="modelFlux_r" placeholder="modelFlux_r" required="required" />
+            <input type="text" name="modelFlux_i" placeholder="modelFlux_i" required="required" />
+            <input type="text" name="modelFlux_z" placeholder="modelFlux_z" required="required" />
+            <input type="text" name="petroRad_u" placeholder="petroRad_u" required="required" />
+            <input type="text" name="petroRad_g" placeholder="petroRad_g" required="required" />
+            <input type="text" name="petroRad_i" placeholder="petroRad_i" required="required" />
+            <input type="text" name="petroRad_r" placeholder="petroRad_r" required="required" />
+            <input type="text" name="petroRad_z" placeholder="petroRad_z" required="required" />
+            <input type="text" name="petroFlux_u" placeholder="petroFlux_u" required="required" />
+            <input type="text" name="petroFlux_g" placeholder="petroFlux_g" required="required" />
+            <input type="text" name="petroFlux_i" placeholder="petroFlux_i" required="required" />
+            <input type="text" name="petroFlux_r" placeholder="petroFlux_r" required="required" />
+            <input type="text" name="petroFlux_z" placeholder="petroFlux_z" required="required" />
+            <input type="text" name="petroR50_u" placeholder="petroR50_u" required="required" />
+            <input type="text" name="petroR50_g" placeholder="petroR50_g" required="required" />
+            <input type="text" name="petroR50_i" placeholder="petroR50_i" required="required" />
+            <input type="text" name="petroR50_r" placeholder="petroR50_r" required="required" />
+            <input type="text" name="petroR50_z" placeholder="petroR50_z" required="required" />
+            <input type="text" name="psfMag_u" placeholder="psfMag_u" required="required" />
+            <input type="text" name="psfMag_r" placeholder="psfMag_r" required="required" />
+            <input type="text" name="psfMag_g" placeholder="psfMag_g" required="required" />
+            <input type="text" name="psfMag_i" placeholder="psfMag_i" required="required" />
+            <input type="text" name="psfMag_z" placeholder="psfMag_z" required="required" />
+            <input type="text" name="expAB_u" placeholder="expAB_u" required="required" />
+            <input type="text" name="expAB_g" placeholder="expAB_g" required="required" />
+            <input type="text" name="expAB_r" placeholder="expAB_r" required="required" />
+            <input type="text" name="expAB_i" placeholder="expAB_i" required="required" />
+            <input type="text" name="expAB_z" placeholder="expAB_z" required="required" />
+            <input type="text" name="redshift" placeholder="redshift" required="required" />
+            <input type="text" name="redshift_err" placeholder="redshift_err" required="required" />
+        </div>
+        <br><br>
+        <button type="submit">Predict</button>
+    </form>
+</body>
+</html>
